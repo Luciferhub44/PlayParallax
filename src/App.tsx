@@ -44,11 +44,11 @@ const ZONES = [
 ];
 
 const SHARDS = [
-  { name: 'Shard of Return', colour: 'Teal', hex: '#2ee6c8', test: 'A race everyone loses by going forward. The finish is behind the start.', ep: 'Episode 2' },
-  { name: 'Shard of the Unsent Message', colour: 'Amber', hex: '#ffb347', test: 'Deliver a message the founder never sent, without opening it.', ep: 'Episode 5' },
-  { name: 'Shard of the Broken Duet', colour: 'Magenta', hex: '#ff4fd8', test: 'Finish a two-player performance with a stranger. Solo players fail.', ep: 'Episode 7' },
-  { name: 'Shard of the First Build', colour: 'Violet', hex: '#9d6bff', test: 'Survive the original, broken PARALLAX exactly as it first shipped.', ep: 'Episode 9' },
-  { name: 'Shard of Letting Go', colour: 'White-gold', hex: '#ffe9a8', test: 'Win by giving away your best item, and meaning it.', ep: 'Episode 11' },
+  { name: 'Shard of Return', colour: 'Teal', hex: '#2ee6c8', test: 'A race everyone loses by going forward. The finish is behind the start.', img: '/images/props/shard-return.jpg', alt: 'Teal curved boomerang shard with circuit engravings', ep: 'Episode 2' },
+  { name: 'Shard of the Unsent Message', colour: 'Amber', hex: '#ffb347', test: 'Deliver a message the founder never sent, without opening it.', img: '/images/props/shard-unsent.jpg', alt: 'Amber sealed-envelope shard with glowing wax seal', ep: 'Episode 5' },
+  { name: 'Shard of the Broken Duet', colour: 'Magenta', hex: '#ff4fd8', test: 'Finish a two-player performance with a stranger. Solo players fail.', img: '/images/props/shard-duet.jpg', alt: 'Magenta shard split into two mirrored halves', ep: 'Episode 7' },
+  { name: 'Shard of the First Build', colour: 'Violet', hex: '#9d6bff', test: 'Survive the original, broken PARALLAX exactly as it first shipped.', img: '/images/props/shard-first-build.jpg', alt: 'Violet shard pixel-glitching into cubes', ep: 'Episode 9' },
+  { name: 'Shard of Letting Go', colour: 'White-gold', hex: '#ffe9a8', test: 'Win by giving away your best item, and meaning it.', img: '/images/props/shard-letting-go.jpg', alt: 'White-gold open-hand shard', ep: 'Episode 11' },
 ];
 
 type Episode = { n: number; title: string; log: string; img?: string; status?: string; shardHex?: string };
@@ -170,7 +170,7 @@ export default function App() {
         </svg>
         <div className="hero-orbs" aria-hidden="true">
           {SHARDS.map((s, i) => (
-            <span key={s.name} className="orb" style={{ ['--orb' as string]: s.hex, ['--i' as string]: i }} />
+            <img key={s.name} className="orb" src={s.img} alt="" loading="lazy" style={{ ['--orb' as string]: s.hex, ['--i' as string]: i }} />
           ))}
         </div>
         <div className="hero-shade" aria-hidden="true" />
@@ -322,7 +322,7 @@ export default function App() {
                 style={{ ['--shard' as string]: s.hex }}
                 onClick={() => setShard(i)}
               >
-                <span className="shard-gem" aria-hidden="true" />
+                <img className="shard-thumb" src={s.img} alt="" loading="lazy" />
                 <span>{s.colour}</span>
               </button>
             ))}
@@ -335,9 +335,9 @@ export default function App() {
               role="tabpanel"
               aria-label={activeShard.name}
             >
-              <div className="shard-visual" aria-hidden="true">
-                <span className="shard-big" />
-                <span className="shard-ring" />
+              <div className="shard-visual">
+                <span className="shard-ring" aria-hidden="true" />
+                <img className="shard-img" src={activeShard.img} alt={activeShard.alt} loading="lazy" />
               </div>
               <div>
                 <p className="shard-meta">{activeShard.colour} shard · {activeShard.ep}</p>
