@@ -422,7 +422,7 @@ h3 { font-size: 1.18rem; margin: 0.4em 0; }
   animation: shardIn 0.45s cubic-bezier(0.2,0.8,0.25,1) both;
 }
 @keyframes shardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.shard-visual { position: relative; width: min(240px, 72vw); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
+.shard-visual { position: relative; width: min(200px, 72vw); max-width: 100%; aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
 .shard-img {
   width: 100%; height: 100%; object-fit: cover; border-radius: 22px; position: relative; z-index: 1;
   border: 1px solid color-mix(in srgb, var(--shard) 65%, transparent);
@@ -584,7 +584,7 @@ h3 { font-size: 1.18rem; margin: 0.4em 0; }
   .section { padding-inline: 2rem; }
   .two-worlds { grid-template-columns: 1fr 1fr; }
   .cast-grid { grid-template-columns: 1fr 1fr; }
-  .shard-detail { grid-template-columns: 190px 1fr; padding: 2.2rem; }
+  .shard-detail { grid-template-columns: 200px minmax(0, 1fr); gap: 2rem; align-items: center; padding: 2.2rem; } .shard-visual { width: 200px; margin: 0; } .shard-copy { min-width: 0; }
   .watch-grid { grid-template-columns: 1.05fr 0.95fr; }
   .modal { grid-template-columns: 0.92fr 1.08fr; }
   .modal > img { max-height: none; border-radius: 25px 0 0 25px; }
@@ -593,7 +593,7 @@ h3 { font-size: 1.18rem; margin: 0.4em 0; }
 @media (min-width: 1024px) {
   .cast-grid { grid-template-columns: repeat(3, 1fr); }
   .zone-scroll { grid-auto-columns: 370px; }
-  .shard-layout { grid-template-columns: 1.12fr 0.88fr; align-items: start; }
+  .shard-layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: start; }
   .ep.featured .ep-img { aspect-ratio: 21/9; }
 }
 
